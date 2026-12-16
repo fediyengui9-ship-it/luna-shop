@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Luna Shop</title>
+<meta name="claude:search" content="Luna Shop est une boutique en ligne au thème lunaire. On y parcourt un catalogue de bijoux, de décoration, de mode et de beauté, on filtre par catégorie, on recherche un article et on remplit un panier. Style doux, violet nuit et crème. Boutique e-commerce, vitrine de démonstration.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf7f2;--surf:#fff;--tx:#241f3a;--mut:#6d6785;--ac:#5b3fd1;--ac2:#f2c14e;--bd:#e6e0d4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14112b;--surf:#1e1a3c;--tx:#f1ecff;--mut:#a9a1cc;--ac:#9a85ff;--ac2:#f2c14e;--bd:#332d5e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14112b;--surf:#1e1a3c;--tx:#f1ecff;--mut:#a9a1cc;--ac:#9a85ff;--ac2:#f2c14e;--bd:#332d5e;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.logo{font-family:Georgia,serif;font-size:1.5rem;font-weight:700;letter-spacing:.5px}
+.logo span{color:var(--ac2)}
+button{font:inherit;cursor:pointer;border:0}
+.cartbtn{background:var(--ac);color:#fff;padding:8px 16px;border-radius:99px;font-weight:600}
+.hero{text-align:center;padding:56px 20px 40px;background:radial-gradient(circle at 50% 0,rgba(154,133,255,.25),transparent 60%)}
+.moon{width:90px;height:90px;border-radius:50%;margin:0 auto 18px;background:radial-gradient(circle at 35% 35%,#fff6d6,var(--ac2));box-shadow:0 0 50px rgba(242,193,78,.5)}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.2rem);margin:0 0 8px}
+.hero p{color:var(--mut);max-width:520px;margin:0 auto 20px}
+.cta{background:var(--ac2);color:#241f3a;padding:12px 26px;border-radius:99px;font-weight:700}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:20px}
+.tools input{flex:1;min-width:180px;padding:10px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--surf);color:var(--tx);font:inherit}
+.chip{background:var(--surf);color:var(--tx);border:1px solid var(--bd);padding:8px 14px;border-radius:99px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--surf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.img{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.4rem}
+.info{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info small{color:var(--mut)}
+.info h3{margin:0;font-size:1rem}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.price{font-weight:700;color:var(--ac)}
+.add{background:var(--tx);color:var(--bg);padding:6px 12px;border-radius:99px;font-size:.85rem}
+.empty{color:var(--mut);padding:30px;text-align:center}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(380px,100%);background:var(--surf);border-left:1px solid var(--bd);transform:translateX(100%);transition:transform .25s;z-index:10;display:flex;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 18px calc(16px + env(safe-area-inset-bottom,0px))}
+#drawer.open{transform:none}
+#items{flex:1;overflow:auto}
+.it{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.it .e{font-size:1.8rem}.it .n{flex:1;font-size:.92rem}
+.q button{background:var(--bg);color:var(--tx);border:1px solid var(--bd);width:26px;height:26px;border-radius:50%}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;padding:14px 0}
+.pay{background:var(--ac);color:#fff;padding:12px;border-radius:12px;font-weight:700;width:100%}
+.close{align-self:flex-end;background:none;color:var(--tx);font-size:1.4rem}
+#msg{color:var(--ac);font-weight:600;text-align:center;padding-top:8px}
+footer{text-align:center;color:var(--mut);padding:24px;border-top:1px solid var(--bd);font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Luna<span>.</span>Shop</div>
+  <button class="cartbtn" id="open">🛍️ Panier (<span id="count">0</span>)</button>
+</header>
+
+<section class="hero">
+  <div class="moon"></div>
+  <h1>Luna Shop</h1>
+  <p>Des trésors doux et lumineux, choisis comme sous un ciel de pleine lune. Livraison partout en Tunisie.</p>
+  <button class="cta" id="go">Découvrir la collection</button>
+</section>
+
+<main id="shop">
+  <div class="tools">
+    <input id="q" type="search" placeholder="Rechercher un article…">
+    <div id="cats" style="display:flex;flex-wrap:wrap;gap:8px"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer>© 2026 Luna Shop · Paiement à la livraison · Retours sous 7 jours</footer>
+
+<aside id="drawer" aria-label="Panier">
+  <button class="close" id="close">✕</button>
+  <h2 style="margin:0 0 8px">Votre panier</h2>
+  <div id="items"></div>
+  <div class="tot"><span>Total</span><span id="total">0 DT</span></div>
+  <button class="pay" id="pay">Commander</button>
+  <div id="msg"></div>
+</aside>
+
+<script>
+const P=[
+{id:1,n:"Collier croissant de lune",c:"Bijoux",p:45,e:"🌙",bg:"#e9e3ff"},
+{id:2,n:"Bague étoile argentée",c:"Bijoux",p:32,e:"⭐",bg:"#fff2cc"},
+{id:3,n:"Bougie parfumée vanille",c:"Maison",p:28,e:"🕯️",bg:"#ffe9d6"},
+{id:4,n:"Lampe veilleuse lune",c:"Maison",p:65,e:"🌕",bg:"#e3ecff"},
+{id:5,n:"Écharpe en laine douce",c:"Mode",p:54,e:"🧣",bg:"#fde0ee"},
+{id:6,n:"Sac bandoulière nuit",c:"Mode",p:89,e:"👜",bg:"#d9d4f5"},
+{id:7,n:"Sérum éclat de lune",c:"Beauté",p:49,e:"✨",bg:"#e0f5ef"},
+{id:8,n:"Masque visage apaisant",c:"Beauté",p:22,e:"🧴",bg:"#ffe6e6"}
+];
+let cat="Tous",cart={};
+const $=s=>document.querySelector(s);
+const cats=["Tous",...new Set(P.map(p=>p.c))];
+function renderCats(){$("#cats").innerHTML=cats.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+function renderGrid(){
+  const t=$("#q").value.toLowerCase().trim();
+  const l=P.filter(p=>(cat==="Tous"||p.c===cat)&&p.n.toLowerCase().includes(t));
+  $("#grid").innerHTML=l.length?l.map(p=>`<div class="card"><div class="img" style="background:${p.bg}">${p.e}</div><div class="info"><small>${p.c}</small><h3>${p.n}</h3><div class="row"><span class="price">${p.p} DT</span><button class="add" data-id="${p.id}">Ajouter</button></div></div></div>`).join(""):`<div class="empty">Aucun article trouvé.</div>`;
+}
+function renderCart(){
+  const ids=Object.keys(cart);let tot=0,n=0;
+  $("#items").innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id==i),q=cart[i];tot+=p.p*q;n+=q;
+    return `<div class="it"><span class="e">${p.e}</span><span class="n">${p.n}<br><small>${p.p} DT</small></span><span class="q"><button data-m="${i}">−</button> ${q} <button data-p="${i}">+</button></span></div>`}).join(""):`<div class="empty">Votre panier est vide.</div>`;
+  $("#total").textContent=tot+" DT";$("#count").textContent=n;
+}
+document.addEventListener("click",e=>{
+  const t=e.target;
+  if(t.dataset.c){cat=t.dataset.c;renderCats();renderGrid()}
+  if(t.dataset.id){cart[t.dataset.id]=(cart[t.dataset.id]||0)+1;renderCart();$("#drawer").classList.add("open");$("#msg").textContent=""}
+  if(t.dataset.p){cart[t.dataset.p]++;renderCart()}
+  if(t.dataset.m){if(--cart[t.dataset.m]<=0)delete cart[t.dataset.m];renderCart()}
+});
+$("#q").addEventListener("input",renderGrid);
+$("#open").onclick=()=>$("#drawer").classList.add("open");
+$("#close").onclick=()=>$("#drawer").classList.remove("open");
+$("#go").onclick=()=>$("#shop").scrollIntoView({behavior:"smooth"});
+$("#pay").onclick=()=>{
+  if(!Object.keys(cart).length){$("#msg").textContent="Ajoutez d’abord un article.";return}
+  cart={};renderCart();$("#msg").textContent="Merci ! Votre commande est enregistrée 🌙";
+};
+renderCats();renderGrid();renderCart();
+</script>
+</body>
+</html>
